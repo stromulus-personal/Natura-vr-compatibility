@@ -1,0 +1,12 @@
+# Upstream Natura files are retained locally for inspection only.
+# The author's permissions prohibit redistribution.
+/upstream/
+
+# Local inspection tools.
+/.tools/
+
+# Future generated artifacts.
+/build/
+/dist/
+/xedit-backups/
+*.log
