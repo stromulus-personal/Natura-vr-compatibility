@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>Natura - VR Compatibility</moduleName>
+  <moduleDependencies operator="And">
+    <fileDependency file="Natura.esp" state="Active" />
+  </moduleDependencies>
+  <requiredInstallFiles>
+    <file source="Natura - VR Compatibility.esp" destination="Natura - VR Compatibility.esp" priority="0" />
+  </requiredInstallFiles>
+</config>

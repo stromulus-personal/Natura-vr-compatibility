@@ -2,7 +2,7 @@
 
 Date: 2026-08-30 (Pacific)
 
-This document records the read-only inspection of Natura 4.0.5 before any compatibility patch is built.
+This document records the original read-only inspection of Natura 4.0.5 and the disposition of those findings in the 0.1.0 compatibility candidate. The inspection evidence below predates the patch; the final section records what was implemented and what still requires in-game testing.
 
 ## Artifact provenance
 
@@ -44,7 +44,7 @@ The FOMOD's required core selection installs `NaturaNPC_DISTR.ini` and the Inven
 - Next object ID `00000E60`
 - Masters: `Skyrim.esm`, `Update.esm`, `Dawnguard.esm`, and `Dragonborn.esm`
 
-Skyrim VR does not natively implement current Special Edition ESL handling. A release plan must explicitly decide whether to require Skyrim VR ESL Support or provide a non-ESL compatibility strategy.
+Skyrim VR does not natively implement current Special Edition ESL handling. The 0.1.0 strategy keeps Natura's upstream plugin unchanged and requires Skyrim VR ESL Support; it does not remove the ESL flag, compact FormIDs, or resave Natura.
 
 ## Read-only VR error check
 
@@ -80,7 +80,7 @@ Five Natura perks use the `Apply Combat Hit Spell` entry point, whose multi-spel
 - `[04000A29]` `NAT_AspectoftheShockWyrmPerk`
 - `[04000A2A]` `NAT_AspectoftheBearPerk`
 
-The remaining perk-entry records need conflict analysis, but they are not themselves proof of a Scrambled Bugs dependency. The VR port Poached Bugs does not currently provide the required multi-spell entry-point fix. A VR patch therefore needs a record-level replacement or a documented degradation policy for these five melee aspect procs.
+The remaining perk-entry records need conflict analysis, but they are not themselves proof of a Scrambled Bugs dependency. Poached Bugs VR 0.6.0 provides both relevant engine fixes: `perkEntryMultipleSpellsApplication` supplies the multiple-spell behavior, and the default-on `perkEntrySpellCasterFix` preserves correct caster ownership. The 0.1.0 candidate therefore leaves all five Natura perks intact and requires those settings as documented. When Vokrii is present, its Scrambled Bugs compatibility patch is also required to prevent duplicate Vokrii results under the multiple-spells fix.
 
 ### Distribution and UI integrations
 
@@ -116,16 +116,20 @@ No direct link was found between these summon magic effects and either CARP or t
 
 The included source scripts perform simple vanilla operations: add/remove/cast spells, play/stop visual effects, change race, root or slow actors, damage actor values, toggle spells, and respond to effect/hit/death events. No SKSE functions or external script imports were found.
 
-This is encouraging for VR, but a runtime playtest is still required after a patch exists.
+This is encouraging for VR, but a runtime playtest of the built candidate is still required.
 
-## Preliminary patch surface — not yet implemented
+## 0.1.0 implementation disposition
 
-1. Correct or remove the three unresolved SE-only keyword references.
-2. Decide and document the ESL strategy for Skyrim VR.
-3. Replace or disable Aspect of Fury and Wildness attack-speed behavior without CARP.
-4. Replace or gracefully degrade the five melee aspect hit-proc perks without Scrambled Bugs.
-5. Make distribution and icon integrations explicitly optional and VR-safe in the installer.
-6. Verify the untouched summon, vendor, spell-tome, scroll, staff, and script paths in game.
-7. Run xEdit/xDump error checks and conflict checks against the actual target mod stack.
+The generated `Natura - VR Compatibility.esp` contains exactly seven overrides, no new records, and no `PERK` overrides:
 
-No compatibility plugin, script, archive, or installer has been created during this inspection phase.
+1. Remove unresolved keyword `[01002F95]` from `NAT_CallAnimalDeerSummon` and `NAT_CallAnimalDeerValeSummon`.
+2. Remove unresolved `Survival_ArmorCold` `[01002ED8]` from `NAT_AntlersCirclet`.
+3. Change `NAT_AspectofFuryFFSelf50` from `Weapon Speed Mult` to `Stamina Rate Mult` and update its description.
+4. Change `DAR_AspectofFury` to a +100% Stamina-regeneration effect and remove its left-hand speed dummy.
+5. Change `NAT_Wildness` and `NAT_WildnessScroll` to use Natura's existing +20% physical-damage effect and remove their speed dummies.
+
+The candidate keeps Natura's five melee-aspect perks unchanged for Poached Bugs VR, requires Skyrim VR ESL Support for Natura's ESL-flagged plugin, and leaves optional distribution and icon integrations outside this seven-record patch.
+
+The assertion-driven xEdit build and independent xDump validator pass against the pinned Natura 4.0.5 input. Validation confirms every expected field and effect sequence, exactly seven overrides, no new records, no `PERK` records, and no unresolved references. The validated plugin is 2,697 bytes with SHA-256 `2C9D90891355BBDD1D7C8459B1BCA30703212D6C7D72AE11A3B88A86E3E1E701`.
+
+This result is **built and statically validated, but not yet tested in game or release-ready**. Untouched summon, vendor, spell-tome, scroll, staff, script, Poached Bugs, Vokrii, save/reload, and mixed-combat behavior still require the focused runtime checks in [install-and-test.md](install-and-test.md). The exact record rationale is in [design-0.1.0.md](design-0.1.0.md).
