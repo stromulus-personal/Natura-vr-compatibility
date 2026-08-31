@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fomod>
+  <Name>Natura - VR Compatibility</Name>
+  <Author>Stromulus Studios</Author>
+  <Version MachineVersion="0.1.0">0.1.0</Version>
+  <Website>https://github.com/stromulus-personal/Natura-vr-compatibility</Website>
+  <Description>Compatibility patch for Natura 4.0.5 on Skyrim VR. Requires Natura, Skyrim VR ESL Support, Poached Bugs VR, and VR Address Library. Enable perkEntryMultipleSpellsApplication and leave perkEntrySpellCasterFix enabled in PoachedBugsVR.ini.</Description>
+</fomod>
